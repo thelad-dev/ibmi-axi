@@ -332,15 +332,21 @@ ASP_NUMBER  ASP_STATE  ASP_TYPE  TOTAL_CAPACITY  TOTAL_CAPACITY_AVAILABLE  STORA
   });
 
   it("rejects a host that ssh would read as an option", async () => {
-    for (const argv of [
-      ["doctor", "--host=-oProxyCommand=touch_x"],
-      ["doctor", "--host", "-oProxyCommand=touch_x"],
-    ]) {
-      await expect(runCli(argv)).rejects.toThrow(/invalid --host value|--host requires a value/);
+    const seen: string[] = [];
+    const runner = mockRunner((cmd) => {
+      seen.push(cmd);
+      return { code: 0, stdout: "", stderr: "" };
+    });
+    const rejected = [
+      await runCli(["doctor", "--host=-oProxyCommand=touch_x"], runner),
+      await runCli(["doctor", "--host", "-oProxyCommand=touch_x"], runner),
+      await runCli(["doctor"], runner, { ...process.env, IBMI_AXI_HOST: "-oProxyCommand=touch_x" }),
+    ];
+    for (const result of rejected) {
+      expect(result.code).toBe(2);
+      expect(result.stdout).toMatch(/invalid --host value|--host requires a value/);
     }
-    await expect(
-      runCli(["doctor"], undefined, { ...process.env, IBMI_AXI_HOST: "-oProxyCommand=touch_x" }),
-    ).rejects.toThrow(/invalid --host value/);
+    expect(seen).toEqual([]);
   });
 
   it("puts -- before the host in the ssh argument list", () => {

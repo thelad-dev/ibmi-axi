@@ -33,7 +33,7 @@ If output suggests a follow-up starting with \`ibmi-axi\`, run it as \`npx -y ib
 1. \`npx -y ibmi-axi doctor\` — SSH + SQL readiness (never prints credentials).
 2. Read with \`asp\`, \`cpu\`, \`msgw\`, \`obj show\`, \`joblog\`, \`spool\`, \`member read\`, \`ifs ls\`.
 3. Default host is SSH alias \`as400\` (override with \`--host\` or \`IBMI_AXI_HOST\`).
-4. **No silent writes.** MVP is read-only. Any future mutation requires explicit \`--confirm\` plus captain/write-gate policy from \`as400-ibm-i\`.
+4. **No silent writes.** MVP is read-only. Any future mutation requires explicit \`--confirm\` plus operator write-gate policy from \`as400-ibm-i\`.
 
 ## Commands
 

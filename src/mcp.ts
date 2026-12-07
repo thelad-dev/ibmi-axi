@@ -48,7 +48,7 @@ async function getMcpClient(config: IbmiConfig): Promise<Client> {
   }
 
   const client = new Client(
-    { name: "ibmi-axi", version: "0.1.0" },
+    { name: "ibmi-axi", version: "0.1.1" },
     { capabilities: {} },
   );
 

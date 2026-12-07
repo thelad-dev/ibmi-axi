@@ -1,6 +1,6 @@
 {
   "name": "ibmi-axi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Thin Live-Read AXI CLI for IBM i — doctor, ASP/CPU/MSGW, objects, joblogs, spools, members, IFS",
   "type": "module",
   "repository": {
@@ -50,14 +50,14 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@toon-format/toon": "^2.3.0",
-    "axi-sdk-js": "^0.1.10"
+    "axi-sdk-js": "^0.1.14"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "tsx": "^4.19.0",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   }
 }
