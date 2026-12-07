@@ -61,8 +61,8 @@ MYOBJ      *PGM     RPG36         98304    sample object text      MYLIB    2026
 export const SAMPLE_SPOOL = `
 JOB_NAME              SPOOLED_FILE_NAME  FILE_NUMBER  USER_NAME  STATUS  TOTAL_PAGES  CREATE_TIMESTAMP
 --------------------- ------------------ ------------ ---------- ------- ------------ --------------------------
-954559/KIND/KINDC0    ZLV801PMIK         2            KIND       HELD    1            2026-07-13-08.31.43.090834
-954604/NAR/NARB0      ZLV801PMIK         2            NAR        HELD    1            2026-07-13-10.29.41.306974
+954559/USERA/JOBA     REPORT01           2            USERA      HELD    1            2026-07-13-08.31.43.090834
+954604/USERB/JOBB     REPORT01           2            USERB      HELD    1            2026-07-13-10.29.41.306974
 
   2 RECORD(S) SELECTED.
 `;
@@ -104,8 +104,8 @@ ELAPSED_CPU_USED  CURRENT_CPU_CAPACITY  ACTIVE_JOBS_IN_SYSTEM  TOTAL_JOBS_IN_SYS
 export const SAMPLE_CPU_JOBS = `
 JOB_NAME                 AUTHORIZATION_NAME  JOB_STATUS  CPU_TIME
 ------------------------ ------------------- ----------- --------
-051085/DUSEND/AAWO01S52  DUSEND              RUN         15143567
-051096/DUSEND/AAZLVJOB52 QTCP                TIMA        406597
+051085/USERC/BATCHJOB01  USERC               RUN         15143567
+051096/USERC/BATCHJOB02  QTCP                TIMA        406597
 
   2 RECORD(S) SELECTED.
 `;
@@ -212,7 +212,7 @@ export function defaultMock(): SshRunner {
         stdout: `total 8
 drwxr-xr-x  3 user    0 8192 Jun  9 12:38 .
 drwxr-xr-x 26 qsys    0 8192 Aug  5 10:09 ..
--rw-r--r--  1 user    0   63 May 26 12:21 get_stat00j9xx.sql
+-rw-r--r--  1 user    0   63 May 26 12:21 sample_query.sql
 drwxr-xr-x  2 user    0 8192 Jun  9 12:38 .cache
 `,
         stderr: "",

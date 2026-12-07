@@ -139,7 +139,7 @@ ASP_NUMBER  ASP_STATE  ASP_TYPE  TOTAL_CAPACITY  TOTAL_CAPACITY_AVAILABLE  STORA
     const result = await runCli(["cpu", "--jobs", "2"], defaultMock());
     expect(result.code).toBe(0);
     expect(result.stdout).toMatch(/top_jobs/);
-    expect(result.stdout).toMatch(/AAWO01S52/);
+    expect(result.stdout).toMatch(/BATCHJOB01/);
     expect(result.stdout).toMatch(/15143567/);
   });
 
@@ -186,7 +186,7 @@ ASP_NUMBER  ASP_STATE  ASP_TYPE  TOTAL_CAPACITY  TOTAL_CAPACITY_AVAILABLE  STORA
   it("spool lists recent files", async () => {
     const result = await runCli(["spool", "--limit", "5"], defaultMock());
     expect(result.code).toBe(0);
-    expect(result.stdout).toMatch(/ZLV801PMIK/);
+    expect(result.stdout).toMatch(/REPORT01/);
     expect(result.stdout).toMatch(/spooled_files/);
   });
 
@@ -302,7 +302,7 @@ ASP_NUMBER  ASP_STATE  ASP_TYPE  TOTAL_CAPACITY  TOTAL_CAPACITY_AVAILABLE  STORA
   it("ifs ls returns bounded entries", async () => {
     const result = await runCli(["ifs", "ls", "/home/USER"], defaultMock());
     expect(result.code).toBe(0);
-    expect(result.stdout).toMatch(/get_stat00j9xx\.sql/);
+    expect(result.stdout).toMatch(/sample_query\.sql/);
     expect(result.stdout).toMatch(/entries/);
   });
 

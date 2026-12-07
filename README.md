@@ -34,7 +34,7 @@ ibmi-axi setup hooks
 | Flag | `--host <ssh-host>` / `--transport ssh|mcp` after the command |
 | Env | `IBMI_AXI_HOST`, `IBMI_AXI_TRANSPORT=ssh|mcp`, `IBMI_AXI_SSH`, `IBMI_AXI_CONNECT_TIMEOUT` |
 
-Optional MCP backend (category-A ops only): uses `@modelcontextprotocol/sdk` (Apache-2.0) stdio or HTTP client to `ibmi-mcp-server` (Mapepire 8076 or HTTP @/mcp). Env: `IBMI_AXI_MCP_MODE=stdio|http` (default stdio), `IBMI_AXI_MCP_URL=http://127.0.0.1:3010/mcp` (implies http), plus DB2i_* / IBMI_AXI_MCP_* for auth. Example (HTTP, tunnel if remote): `ssh -L 3010:127.0.0.1:3010 vm88` then `IBMI_AXI_MCP_URL=http://127.0.0.1:3010/mcp ibmi-axi --transport mcp doctor`. B-ops error "requires SSH backend". MIT kept.
+Optional MCP backend (category-A ops only): uses `@modelcontextprotocol/sdk` (Apache-2.0) stdio or HTTP client to `ibmi-mcp-server` (Mapepire 8076 or HTTP @/mcp). Env: `IBMI_AXI_MCP_MODE=stdio|http` (default stdio), `IBMI_AXI_MCP_URL=http://127.0.0.1:3010/mcp` (implies http), plus DB2i_* / IBMI_AXI_MCP_* for auth. Example (HTTP, tunnel if remote): `ssh -L 3010:127.0.0.1:3010 <mcp-host>` then `IBMI_AXI_MCP_URL=http://127.0.0.1:3010/mcp ibmi-axi --transport mcp doctor`. B-ops error "requires SSH backend". MIT kept.
 
 Uses your local OpenSSH config and keys. Portable: any shop can point at their
 IBM i SSH endpoint.
