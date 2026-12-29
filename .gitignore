@@ -8,3 +8,7 @@ coverage/
 !.env.example
 .no-mistakes/
 *.tsbuildinfo
+
+# Personal additions to the project rules
+CLAUDE.local.md
+.cursor/rules/.local/
