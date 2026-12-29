@@ -1,0 +1,6 @@
+---
+description: Entry point to the project rules (AGENTS.md)
+alwaysApply: true
+---
+
+Pointer only: all project rules live in `AGENTS.md` in the repository root. Read it before working. Add no rules here.
